@@ -182,3 +182,13 @@ Human Review: I reviewed the changes and verified the results in Excel before pr
 **Results and Verification:** The independent AI's final hedging outcomes matched my workbook, but I identified two incorrectly reported interest accumulation factors in its explanation. I documented these discrepancies in my validation analysis. I also personally verified the forward, money-market, and put-option calculations using a calculator, and the results matched my workbook.
 
 **Human Review:** I reviewed the independent AI's response, verified the calculations, and examined the recommendation. The final decision memo recommends a forward hedge, conditional on confirming the bank's quoted rate and settlement date. I also documented the forward-parity discrepancy, modeling assumptions, and areas where my technical specification could be improved.
+
+### 2026-12-01 — Stage 4: Professor Feedback Revisions
+
+**AI Tool:** ChatGPT (OpenAI)
+
+**Prompt:** I provided ChatGPT with my professor's Stage 4 feedback and asked for help implementing the suggested revisions to my Excel workbook and market-data memo.
+
+**AI Assistance:** ChatGPT helped update two outdated worksheet labels in the Excel workbook to reflect Stage 4. It also helped revise the market-data memo to explain the difference between the ECB reference rate and the Investing.com closing rate, including the $11,220 difference on the €5.1 million receivable. Additionally, ChatGPT helped revise Section 8 to remove leftover drafting instructions.
+
+**Results and Review:** The revised workbook retains the original market inputs, named ranges, and formulas. I reviewed the revised memo and committed both updated files to GitHub. The ECB reference rate remains the model input, while the memo explains its limitations as a trading-rate proxy.
