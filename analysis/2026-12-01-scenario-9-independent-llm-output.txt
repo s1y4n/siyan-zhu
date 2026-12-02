@@ -1,0 +1,479 @@
+Prompt in new chatgpt:
+https://github.com/s1y4n/siyan-zhu/blob/main/capabilities/fx-hedging/spec.md https://github.com/s1y4n/siyan-zhu/blob/main/data/2026-11-20-scenario-9-market-data-memo.mdUsing only the two provided documents (the technical specification and the market-data memo), independently complete the FX hedging analysis.
+Calculate the outcomes for all strategies, including the unhedged position, forward hedge, money-market hedge, put option, and call option reference, across the relevant exchange-rate scenarios.
+Show your calculations, assumptions, and results. Identify any ambiguities or inconsistencies in the documents, and explain how you handled them.
+Based on your independent analysis, recommend a hedging strategy for the company's CFO and explain your reasoning.
+Results:
+Independent FX hedging analysis — Scenario 9
+Valuation reference: November 20, 2026 · Settlement: May 7, 2027 · Exposure: €5,100,000
+1. Executive conclusion
+The company should accept the assigned forward hedge as the preferred strategy for this scenario, subject to independent confirmation of the forward quote and its maturity.
+The assigned forward rate of 1.1705 USD/EUR produces guaranteed proceeds of $5,969,550, substantially exceeding the money-market hedge and the option strategy under the specified assumptions.
+There is, however, an important qualification: the assigned forward quote is unusually favorable relative to the interest-rate-based forward benchmark. The discrepancy is approximately 5.91%. It should not be treated as an executable market opportunity until confirmed by the company's bank.
+The independent analysis below recalculates all five requested positions, including the call option reference, using the November 20 market-data memo rather than relying on the earlier November 6 preliminary checkpoints.
+The analysis uses only the two supplied documents. No external market prices or assumptions have been introduced.
+2. Inputs and assumptions
+The technical specification defines the exposure, formulas, maturity, and comparison methodology. The market-data memo updates the spot rate and interest-rate assumptions.
+Input
+Value
+Interpretation
+EUR receivable
+€5,100,000
+Contractual exposure
+Spot rate
+1.0990
+USD/EUR
+Forward rate
+1.1705
+USD/EUR
+USD interest rate
+4.510%
+Annual
+EUR interest rate
+3.372%
+Annual
+Put strike
+1.0990
+USD/EUR
+Call strike
+1.0990
+USD/EUR
+Put premium
+0.0194
+USD per EUR
+Call premium
+0.0296
+USD per EUR
+Time to settlement
+182 days
+ACT/360
+Discount/investment basis
+360 days
+Simple interest
+
+Sources: technical specification, Sections 2 and 4; market-data memo, Sections 1–2.
+The market-data memo explicitly retains the assigned forward quote and the 182-day maturity, even though it describes the forward quote as a one-year quote. I preserve both values rather than silently correcting either one.
+The relevant interest accumulation factors are:
+
+DFUSD=1+0.0451182360
+\[ \boxed{DF_{USD}=1.022773889} \]
+
+DFEUR=1+0.03372182360
+\[ \boxed{DF_{EUR}=1.017042} \]
+These factors are used for all money-market and option-premium calculations.
+3. Independent calculations
+A. Unhedged position
+The company receives €5.1 million and converts it at the settlement spot rate.
+
+USDunhedged=5,100,000ST
+At the reference spot rate of 1.0990:
+
+=5,100,0001.0990
+\[ \boxed{\$5,604,900} \]
+This strategy offers unlimited participation in EUR appreciation but exposes the company fully to EUR depreciation.
+For example:
+If EUR/USD falls to 1.04405, proceeds fall to $5,324,655.
+If EUR/USD rises to 1.15395, proceeds increase to $5,885,145.
+The company therefore bears the entire exchange-rate risk.
+B. Forward hedge
+The company agrees to exchange its €5.1 million receivable at the assigned forward rate of 1.1705.
+
+USDforward=FC_AMTF0
+
+=5,100,0001.1705
+\[ \boxed{\$5,969,550} \]
+This amount is fixed regardless of the eventual settlement exchange rate.
+Advantages:
+Eliminates exchange-rate uncertainty.
+Guarantees the highest proceeds in the specified sensitivity range.
+Requires no upfront option premium.
+Disadvantages:
+Eliminates potential gains if the euro appreciates.
+Depends on the validity and availability of the assigned forward quote.
+Creates a potentially misleading result if the quoted tenor does not match the exposure maturity.
+C. Money-market hedge
+The money-market hedge synthetically locks in a dollar amount by borrowing euros today, converting them into dollars, and investing the dollars until settlement.
+The three calculations are as follows.
+Step 1: Borrow the present value of the EUR receivable.
+
+EURborrow=5,100,0001+0.03372(182/360)
+
+=5,100,0001.017042
+\[ \boxed{€5,014,515.88} \]
+At maturity, the euro receivable repays the euro borrowing.
+Step 2: Convert the borrowed euros into USD.
+
+USDnow=5,014,515.881.0990
+\[ \boxed{\$5,510,952.95} \]
+Step 3: Invest the USD until maturity.
+
+USDMM=5,510,952.951.022800556
+\[ \boxed{\$5,636,605.74} \]
+This is the guaranteed maturity-equivalent dollar amount under the model's assumptions.
+The money-market hedge is superior to remaining unhedged at the reference spot rate by:
+
+5,636,605.74-5,604,900
+\[ =\boxed{\$31,705.74} \]
+However, it produces $332,944.26 less than the assigned forward hedge.
+D. EUR put option
+The put option provides the right to sell euros at the strike price of 1.0990 USD/EUR.
+This is appropriate for a company expecting EUR receipts because it establishes a minimum conversion rate while allowing the company to benefit from EUR appreciation.
+The specification requires the premium to be paid upfront and its opportunity cost carried to settlement.
+Step 1: Calculate the initial premium.
+
+Premiuminitial=5,100,0000.0194
+\[ =\$98,940 \]
+Step 2: Carry the premium to settlement.
+
+FVpremium=98,9401.022800556
+\[ =\boxed{\$101,195.89} \]
+Step 3: Calculate net option proceeds.
+
+USDput=5,100,000(ST,1.0990)-101,195.89
+When the euro depreciates below the strike:
+
+USDput=5,100,0001.0990-101,195.89
+\[ \boxed{\$5,503,704.11} \]
+This is the minimum net settlement proceeds under the specified model.
+When the euro appreciates above 1.0990, the company benefits from the higher spot rate, less the fixed premium future value.
+The put therefore provides downside protection while preserving upside participation, but the protection comes at a cost.
+E. EUR call option — payable reference
+The call option is included in the specification as a reference for a company with a future EUR payable.
+It is not an active receivable hedging strategy and should not be ranked alongside the four receivable strategies as though it protected the company's incoming euros.
+Its calculation is:
+
+USDcallpayable=5,100,000(ST,1.0990)+FVpremium
+The call premium is:
+\[ 5,100,000\times0.0296 =\$150,960 \]
+Carrying that premium to settlement:
+\[ 150,960\times1.022800556 =\boxed{\$154,401.97} \]
+At the reference exchange rate:
+
+USDcallpayable=5,100,0001.0990+154,401.97
+\[ \boxed{\$5,759,301.97} \]
+This represents the illustrative cost of a call-hedged EUR payable, not the proceeds from the company's EUR receivable.
+The distinction is important: a call option gives the right to purchase euros, whereas a put option gives the right to sell euros.
+4. Results across all exchange-rate scenarios
+The specification requires 11 settlement-rate scenarios, ranging from 5% below to 5% above the reference spot rate, in 1-percentage-point increments.
+The formula is:
+
+ST(i)=1.0990(0.95+0.01i)
+where i=0,,10.
+The forward and money-market strategies remain fixed across all scenarios. The unhedged strategy varies directly with spot, and the put has a downside floor.
+Complete sensitivity analysis
+All amounts in USD. Call column represents payable cost, not receivable proceeds. Calculations use unrounded exchange rates and are displayed to the nearest cent.
+Change
+Settlement rate
+Unhedged
+Forward
+Money market
+Put
+Call cost
+-5%
+1.04405
+$5,324,655
+$5,969,550
+$5,636,606
+$5,503,704
+$5,479,057
+-4%
+1.05504
+$5,380,704
+$5,969,550
+$5,636,606
+$5,503,704
+$5,535,106
+-3%
+1.06603
+$5,436,753
+$5,969,550
+$5,636,606
+$5,503,704
+$5,591,155
+-2%
+1.07702
+$5,492,802
+$5,969,550
+$5,636,606
+$5,503,704
+$5,647,204
+-1%
+1.08801
+$5,548,851
+$5,969,550
+$5,636,606
+$5,503,704
+$5,703,253
+0%
+1.09900
+$5,604,900
+$5,969,550
+$5,636,606
+$5,503,704
+$5,759,302
++1%
+1.10999
+$5,660,949
+$5,969,550
+$5,636,606
+$5,559,753
+$5,759,302
++2%
+1.12098
+$5,716,998
+$5,969,550
+$5,636,606
+$5,615,802
+$5,759,302
++3%
+1.13197
+$5,773,047
+$5,969,550
+$5,636,606
+$5,671,851
+$5,759,302
++4%
+1.14296
+$5,829,096
+$5,969,550
+$5,636,606
+$5,727,900
+$5,759,302
++5%
+1.15395
+$5,885,145
+$5,969,550
+$5,636,606
+$5,783,949
+$5,759,302
+
+The figures are consistent with the market-data memo's 11-scenario sensitivity results.
+GitHub+1
+Visual comparison
+USD proceeds under alternative receivable strategies
+Eleven settlement-rate scenarios from -5% to +5%. The call is excluded because it represents payable cost, not receivable proceeds.
+
+■ Unhedged
+■ Forward
+■ Money market
+■ Put option
+The key observation is that the forward hedge wins all 11 scenarios.
+5. Hedge profit and comparative performance
+The specification defines hedge profit as:
+
+HEDGE_PROFITk=USDk-USDunhedged
+A positive figure means the hedge outperformed remaining unhedged. A negative figure means it reduced proceeds relative to the unhedged position.
+Base-case comparison
+At ST=1.0990:
+Strategy
+Net proceeds
+Difference vs. unhedged
+Unhedged
+$5,604,900.00
+—
+Forward
+$5,969,550.00
++$364,650.00
+Money market
+$5,636,605.74
++$31,705.74
+Put option
+$5,503,704.11
+-$101,195.89
+
+The forward provides the strongest financial outcome at the reference exchange rate.
+Performance at the extreme scenarios
+Strategy
+At -5%
+At +5%
+Forward
++$644,895
++$84,405
+Money market
++$311,951
+-$248,539
+Put option
++$179,049
+-$101,196
+
+The results illustrate three different economic characteristics:
+Forward: Guarantees a known outcome, regardless of exchange-rate movements.
+Money market: Also guarantees a known outcome, but its proceeds are lower than the assigned forward.
+Put: Provides downside protection but sacrifices some proceeds through the option premium.
+The put becomes particularly valuable when the euro depreciates significantly. At the lowest scenario, it generates approximately $179,049 more than remaining unhedged.
+However, at the highest scenario, the company would have received approximately $101,196 more by remaining unhedged, reflecting the option's premium cost.
+6. Interest-rate parity and the forward discrepancy
+This is the most important issue in interpreting the results.
+The technical specification requires a comparison between the assigned forward rate and the forward rate implied by covered interest-rate parity (CIP).
+The formula is:
+
+FCIP=S01+RUSD(182/360)1+REUR(182/360)
+Substituting the market-data memo's inputs:
+
+FCIP=1.09901+0.0451(182/360)1+0.03372(182/360)
+\[ \boxed{F_{CIP}=1.1052168112} \]
+Compare this with the assigned forward rate:
+
+F0=1.1705
+The discrepancy is:
+
+1.1705-1.1052168112=0.0652831888
+The percentage discrepancy is:
+
+1.17051.1052168112-1100
+\[ \boxed{5.9068\%} \]
+The corresponding dollar difference is:
+
+5,100,000(1.1705-1.1052168112)
+\[ \boxed{\$332,944.26} \]
+Forward quote versus CIP benchmark
+Assigned forward proceeds
+$5.970M
+CIP / money-market proceeds
+$5.637M
+Difference
++$332,944
+Parity mismatch — unresolved
+The forward quote is significantly higher than the theoretical benchmark.
+This does not automatically mean the company can exploit an arbitrage opportunity. There are several limitations:
+The assigned forward quote has not been independently confirmed by a bank.
+The forward quote is described as one-year, whereas the modeled exposure is 182 days.
+The USD rate is a one-year Treasury yield, not the company's actual borrowing or investment rate.
+The EUR rate is 12-month Euribor, not the company's actual borrowing rate.
+The interest rates have different credit and liquidity characteristics.
+The money-market calculation provides a useful independent benchmark because it produces $5,636,605.74, close to the CIP-equivalent proceeds.
+The correct conclusion is that the assigned forward is exceptionally attractive under the scenario assumptions, but its commercial validity requires verification.
+The market-data memo explicitly instructs the analyst to retain the assigned quote and flag the mismatch rather than replacing it with the theoretical CIP rate.
+GitHub+1
+7. Ambiguities, inconsistencies and their treatment
+Several issues deserve explicit disclosure in the CFO recommendation.
+Issue
+Nature of inconsistency
+Treatment in this analysis
+Forward maturity
+One-year quote versus 182-day hedge
+Retained 1.1705 as instructed; flagged for confirmation
+Settlement dates
+November 20 to May 7 is 168 days, not 182
+Retained the specified 182-day calculation
+Spot source
+ECB reference fixing differs from Investing.com close of 1.0968
+Used ECB 1.0990 as the primary input
+Interest rates
+One-year Treasury and Euribor proxies used for 182 days
+Applied simple ACT/360 as specified
+Forward parity
+Assigned forward is 5.9068% above CIP
+Preserved quote and disclosed mismatch
+Put premium
+Lab does not carry premium forward to settlement
+Used the specification's time-adjusted premium
+Call classification
+Call is a payable reference, not a receivable hedge
+Reported separately, not ranked as an active strategy
+
+A. Settlement-date inconsistency
+The original specification identifies November 6, 2026, as the valuation date and May 7, 2027, as settlement.
+The market-data memo updates the market-data observation date to November 20, 2026, but retains the original contractual settlement date.
+There are consequently two different time references:
+November 6 to May 7: 182 days.
+November 20 to May 7: 168 days.
+The model explicitly preserves 182 days.
+I have followed that instruction because changing the maturity would also change the discount factors, borrowing amount, investment proceeds and premium future value.
+However, the CFO should ensure that the forward and money-market transactions actually mature on the contractual settlement date.
+B. Put option premium discrepancy
+The market-data memo documents a difference between the workbook and an external FX Hedging Lab calculation.
+The two approaches are:
+Workbook approach:
+\[ 98,940\times1.022800556 =\$101,195.89 \]
+Lab approach:
+
+98,940
+The difference is:
+\[ 101,195.89-98,940 =\boxed{\$2,255.89} \]
+The Lab therefore reports put proceeds of $5,505,960 at the reference spot rate, compared with the workbook's $5,503,704.11.
+The difference is not an arithmetic error. It results from the Lab omitting the opportunity cost of the upfront premium.
+I retain the workbook approach because the technical specification explicitly requires the premium to be carried to settlement, and the memo states that this treatment was previously approved.
+C. Market-data quality
+The spot rate is an ECB reference rate, rather than an executable transaction quote.
+Likewise, the interest rates are market benchmarks rather than actual company-specific funding rates.
+The option premiums and forward quote are scenario-assigned assumptions.
+Therefore, the calculations are suitable for scenario comparison and academic analysis, but not sufficient to authorize an actual treasury transaction without obtaining dealer quotes.
+D. Call option classification
+The call option is not a fifth active receivable strategy.
+Its formula models the cost of purchasing euros to satisfy a future EUR liability.
+Including it in the same ranking as the receivable strategies would create an economically misleading comparison.
+I therefore show its cost separately throughout the analysis.
+GitHub+1
+8. Recommendation to the CFO
+Preferred strategy: Forward hedge, conditional on quote verification
+I recommend that the CFO hedge the full €5.1 million receivable using a forward contract at 1.1705 USD/EUR, provided the bank confirms that this rate is executable for the actual 182-day (or contractual) maturity.
+There are four reasons for this recommendation.
+1. Highest guaranteed proceeds
+The forward guarantees:
+\[ \boxed{\$5,969,550} \]
+This exceeds the other active strategies:
+Money market by $332,944.26.
+Unhedged reference-case proceeds by $364,650.
+Put option reference-case proceeds by $465,845.89.
+For a company with a substantial foreign-currency receivable, certainty of future cash flows can be more valuable than retaining speculative currency exposure.
+2. Strong performance across every modeled scenario
+The assigned forward rate of 1.1705 exceeds the highest modeled settlement spot rate of 1.15395.
+Consequently, the forward produces more USD than every other active strategy across all 11 scenarios.
+Even when the euro appreciates by 5%, the forward still generates $84,405 more than remaining unhedged.
+3. Better economics than purchasing an option
+The put option provides flexibility and downside protection, but its premium reduces guaranteed proceeds to $5,503,704.11.
+The forward offers substantially higher proceeds without requiring the company to pay an option premium.
+If the CFO's primary objective is protecting the value of a known receivable rather than speculating on EUR appreciation, the forward is more attractive under the stated assumptions.
+4. Avoids uncertainty associated with the unhedged position
+Remaining unhedged exposes the company to potential losses if the euro depreciates.
+For example, a 5% decline in the exchange rate reduces proceeds to $5,324,655.
+That is a $644,895 reduction compared with the assigned forward proceeds.
+For a manufacturer that may need predictable USD cash flows to support operating expenses, investment planning and financial reporting, this exposure is difficult to justify when the modeled forward provides a substantially better guaranteed outcome.
+Recommended decision framework
+I would present the CFO with the following decision:
+Priority
+Strategy
+Recommendation
+1
+Forward
+Preferred, after bank verification
+2
+Money market
+Alternative if forward quote cannot be confirmed
+3
+Put option
+Alternative if retaining upside participation is important
+4
+Unhedged
+Not recommended for the full exposure
+Reference only
+Call option
+Not applicable to this receivable
+
+The money-market hedge is the most appropriate fallback because it provides a predetermined USD outcome without depending on the questionable assigned forward quote. However, its actual economics must be recalculated using the company's available borrowing and investment rates.
+If the company places a particularly high value on participating in euro appreciation, the put option could be considered instead. It provides a floor while retaining upside, but the company must be willing to accept the premium expense.
+9. Implementation recommendations and outstanding checks
+Before executing the recommended forward, I would ask the treasury team to:
+Obtain a firm bank quotation. Confirm whether 1.1705 is genuinely available for the €5.1 million exposure.
+Confirm the maturity. Ensure the quoted forward settles on May 7, 2027, rather than assuming a one-year quote can be applied to a 182-day exposure.
+Verify transaction costs. Confirm bank spreads, fees, credit requirements and collateral arrangements.
+Recalculate the money-market alternative. Obtain company-specific EUR borrowing and USD investment rates.
+Confirm the receivable. Verify the expected collection amount, payment date and counterparty credit risk.
+Resolve the date convention. Confirm whether the correct calculation period is 168 or 182 days.
+The forward should only be accepted after these checks establish that the unusually favorable quote is real and contractually applicable.
+10. Final conclusion
+The independent calculations show that the forward hedge is the strongest strategy under the market assumptions supplied in the two documents.
+It produces $5,969,550 in every modeled scenario and outperforms the money-market hedge, put option and unhedged position throughout the sensitivity analysis.
+The money-market hedge provides a useful independent benchmark at $5,636,605.74, while the put option provides downside protection at a net floor of $5,503,704.11.
+However, the most significant finding is the 5.9068% discrepancy between the assigned forward quote and the CIP-implied forward rate. This discrepancy must be investigated before the company treats the modeled forward proceeds as commercially achievable.
+My final recommendation is therefore to pursue the full forward hedge, conditional on obtaining a firm, maturity-matched bank quotation. If that quotation cannot be verified, the company should use the money-market hedge as its fallback rather than rely on an unconfirmed forward rate or leave the receivable fully exposed to exchange-rate fluctuations.
+The central treasury principle is that the company should prioritize certainty of its future USD cash flows while ensuring that the hedge is based on executable market terms rather than favorable but unverified assumptions.
+11. Source documents
+The analysis relies exclusively on these two documents:
+FX Hedging — Scenario 9 Technical Specification, Version 0.6
+Scenario 9 — FX Hedging Stage 4 Market-Data Memo, November 20, 2026
+All calculations above independently apply the formulas and assumptions in those documents. The preliminary November 6 checkpoints were not substituted for the updated November 20 inputs.
+Scope limitation: This is a scenario-based financial analysis, not an executable trading recommendation or a formal assessment of hedge-accounting treatment.
+
+
