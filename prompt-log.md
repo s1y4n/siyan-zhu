@@ -170,3 +170,15 @@ Human Review: I reviewed the changes and verified the results in Excel before pr
 **Results and Verification:** I opened the updated workbook in Excel and confirmed that the formula audit passed with all 257 calculated cells containing formulas. I also entered the inputs into the professor's FX Hedging Lab and compared the forward, money-market, and sensitivity results with my workbook. The calculations matched, except for a difference in the put-option results caused by the treatment of the upfront premium. The workbook includes the premium's future value, while the lab uses the upfront amount. I kept the workbook's original treatment because it was approved in Stage 3 and documented the difference in the memo.
 
 **Human Review:** I personally verified the Excel checks and FX Lab results. The original scenario assumptions, including the assigned forward quote and option premiums, were preserved. The forward-parity discrepancy was documented rather than adjusted to force a passing result.
+
+### 2026-12-01 — Stage 5: Independent Validation and CFO Decision Memo
+
+**AI Tool:** ChatGPT (OpenAI)
+
+**Prompt:** Using only the two provided documents (the technical specification and the market-data memo), independently complete the FX hedging analysis. Calculate the outcomes for all strategies, including the unhedged position, forward hedge, money-market hedge, put option, and call option reference, across the relevant exchange-rate scenarios. Show your calculations, assumptions, and results. Identify any ambiguities or inconsistencies in the documents, and explain how you handled them. Based on your independent analysis, recommend a hedging strategy for the company's CFO and explain your reasoning.
+
+**AI Assistance:** I opened a fresh ChatGPT conversation and provided only my Stage 2 technical specification and Stage 4 market-data memo. ChatGPT independently calculated the hedging outcomes and recommended a forward hedge. After saving its original response, I used ChatGPT to help compare the results against my Excel workbook, organize the validation analysis, identify discrepancies, and draft the CFO decision memo.
+
+**Results and Verification:** The independent AI's final hedging outcomes matched my workbook, but I identified two incorrectly reported interest accumulation factors in its explanation. I documented these discrepancies in my validation analysis. I also personally verified the forward, money-market, and put-option calculations using a calculator, and the results matched my workbook.
+
+**Human Review:** I reviewed the independent AI's response, verified the calculations, and examined the recommendation. The final decision memo recommends a forward hedge, conditional on confirming the bank's quoted rate and settlement date. I also documented the forward-parity discrepancy, modeling assumptions, and areas where my technical specification could be improved.
