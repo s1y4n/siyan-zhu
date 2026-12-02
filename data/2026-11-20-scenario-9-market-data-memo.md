@@ -27,6 +27,12 @@ The model retains the 11-name input contract in `Inputs!B7:B17`. Source and obse
 
 **Spot alternative checked:** Investing.com EUR/USD historical data, November 20, 2026 (close ~1.0968 USD/EUR): https://www.investing.com/currencies/eur-usd-historical-data . This alternative is *not* the workbook input.
 
+**Reference rate versus an executable trading rate (response to November 25 review):** The ECB rate of **1.0990 USD/EUR** is a reproducible daily reference fixing, not the price at which the manufacturer could necessarily transact. The **1.0968 USD/EUR** Investing.com close better reflects the market level later that trading day and is closer in timing to a market-close transaction, but it is still a historical indicative observation rather than a firm executable dealer bid. A treasurer would need a contemporaneous bank quote, including the bid/ask spread and transaction size, to determine the actual trading rate.
+
+The two published rates differ by **0.0022 USD/EUR** (`1.0990 − 1.0968`), or approximately **0.20% of the closing rate**. On a **EUR 5,100,000** receivable, that represents **$11,220** (`5,100,000 × 0.0022`): **$5,604,900** at the ECB reference rate compared with **$5,593,680** at the reported close. This difference is much smaller than the **$332,944.26** difference between the assigned forward and the money-market hedge, but is not insignificant: it is approximately **35% of the $31,705.74** difference between money-market and unhedged reference-case proceeds.
+
+**Spot choice:** I retained the **ECB 1.0990** as `S0_in` for transparent, primary-source provenance and comparability with the already validated workbook and FX Lab results. This is a documented modeling reference, **not a representation that the company could execute at 1.0990**. An actual treasury recommendation should be updated using the bank's executable spot and maturity-matched forward quotes at the time of the proposed transaction.
+
 ## 2. Interest-rate selection rationale
 
 - **USD (`R_USD`, 4.51%)**: The official one-year Treasury par yield was selected because Stage 4 expressly permits a one-year government yield and requires a reproducible dated proxy. It is a sovereign-security yield, not the manufacturer's actual USD investment or borrowing rate.
@@ -74,6 +80,8 @@ Put premium at inception: EUR 5,100,000 × $0.0194/EUR = **$98,940.00**. At sett
 **Structural issue discovered:** The Stage 3 `Cover` expected-value checkpoints for forward, money market, CIP, no hedge, put, and call were **hardcoded to November 6 placeholder outcomes**. Simply replacing spot/rates would have created false `REVIEW` statuses despite correct model formulas. Replaced only **`Cover!C24:C29`** with independent, named-input-based benchmark formulas; existing observed hedge formulas were not changed. The formula integrity audit now checks **257 business formula locations** rather than 251 (the original 251 plus these 6 new benchmark formulas).
 
 **Cover and notes presentation:** Updated market-data snapshot to 2026-11-20; original scenario settlement formula remains linked to the November 6 scenario anchor rather than silently moving the fixed contractual settlement. Updated parity explanatory notes and source labels.
+
+**Post-review label correction (December 1, 2026):** Updated `Inputs!A3` to identify the **Stage 4 populated model with November 20 market inputs** and `Legend!A3` to identify the **Stage 4 populated model's color convention**. These are descriptive text corrections only; they do not change the input values, existing formulas, maturity assumptions, or hedge outputs.
 
 **Validation and Excel confirmation:** 14 base/sensitivity/structural checks displayed **PASS** in the model calculation engine, while the parity check retained the expected **FLAG: mismatch**. The expanded 257-cell `ISFORMULA` audit was recalculated in Microsoft Excel. **Student-confirmed results (2026-11-24 HST):** `Formula Audit!B14=257`, `Formula Audit!E14=PASS`, `Cover!B38=257`, and `Cover!E38=PASS`. This is a student-reported verification. The interactive FX Hedging Lab forward, money-market and CIP results agree to displayed precision; its complete sensitivity grid also matches on spot, unhedged, forward and money-market results. Its put differs by **$2,255.89** because the lab does not carry the premium to settlement; see Section 6.
 
@@ -133,11 +141,10 @@ The **put proceeds differ by a constant $2,255.89 in every scenario**:
 4. **No dealer transaction prices:** Both rates are benchmarks; the option premiums and forward are assigned. The very large CIP discrepancy should not be treated as a profit opportunity without comparable executable quotes.
 5. **Lab put-premium convention:** The November 24 lab sensitivity screenshot confirms a $2,255.89 constant difference in put proceeds because the lab subtracts only the upfront $98,940 premium while the workbook carries it to settlement ($101,195.89). The discrepancy is explained and the Stage 3-approved workbook formula is retained; seek instructor guidance if exact agreement is required. The 257-cell Excel formula audit was confirmed by the student on November 24 HST.
 
-## 8. Suggested version control and AI disclosure
+## 8. Version control, verification, and AI assistance record
 
-Recommended commit sequence:
-1. `Stage 4: Populate November 20 spot, rates and ATM strikes`
-2. `Stage 4: Replace stale audit benchmarks with live formulas`
-3. `Stage 4: Add sourced market data memo and cross-check record`
+I populated the Stage 4 workbook using the November 20, 2026 market observations, retained the scenario-assigned bank forward quote and option premiums, and documented each market source and modeling assumption in this memo. I identified that six expected-value audit benchmarks still reflected Stage 3 figures; the revised workbook calculates these benchmarks from named inputs and extends the formula audit to 257 cells. The Stage 4 population was committed to the repository under the message **“Stage 4: Populate FX model with November 20 market data.”**
 
-Suggested `prompt-log.md` disclosure: ChatGPT helped identify November 20 primary-source data, choose and document rate proxies, populate the five market-input cells, calculate CIP and hedge proceeds, diagnose and replace stale hardcoded audit benchmarks, prepare the memo, and independently examine workbook structure. The student must verify source retrieval, Excel recalculation, and actual FX Lab outputs before submission.
+I personally opened the revised workbook in Excel and confirmed that `Formula Audit!B14` and `Cover!B38` each displayed **257**, with **PASS** in `Formula Audit!E14` and `Cover!E38` on November 24, 2026. I also entered the inputs into the instructor's FX Hedging Lab and checked the forward, money-market, CIP, and 11-scenario sensitivity outputs. The put difference of **$2,255.89** was traced to whether the upfront option premium is carried to settlement; I retained the convention previously approved in Stage 3.
+
+In response to the November 25 Stage 4 review, I corrected the workbook's two outdated stage labels and expanded Section 1 to quantify the **$11,220** ECB-fixing-versus-closing-rate difference, while leaving the approved model inputs and formulas unchanged. ChatGPT assisted with sourcing and organizing inputs, checking calculations, identifying audit issues, preparing and revising this memo, and reviewing the FX Lab comparison. My `prompt-log.md` documents this assistance; the data limitations, Excel checks, lab comparison, and final decisions are recorded above.
