@@ -6,7 +6,7 @@
 **Subject:** Recommendation for the €5.1 million EUR receivable  
 **Market-data valuation date:** November 20, 2026
 
-**Decision requested.** Pursue a forward contract covering the full **€5,100,000 receivable**, but **do not execute** until the bank confirms that **1.1705 USD/EUR** is an executable rate for the actual May 7, 2027 settlement date, with acceptable transaction and credit terms. If that quote is unavailable, obtain transaction-specific rates for the money-market hedge before deciding on a fallback. The modeled forward is the strongest alternative, but its unusually favorable assigned quote is unverified.
+**Decision requested.** Approve a forward contract covering the full €5,100,000 receivable, subject to the bank confirming that 1.1705 USD/EUR is an executable rate for the May 7, 2027 settlement date with acceptable transaction and credit terms. If the assigned quote cannot be confirmed, approve the money-market hedge as the default fallback, subject to confirmation of actual borrowing and investment rates. This strategy supports the company's primary objective of securing predictable USD cash flows.
 
 ## A. Exposure Summary
 
@@ -43,7 +43,13 @@ The crucial qualification is the interest-rate-parity check. Using the November 
 
 This gap does **not** establish a realizable arbitrage profit. The assigned forward has not been independently confirmed; it is described as a one-year quote despite the 182-day modeling horizon. The modeled rates are also dissimilar one-year proxies rather than matched, executable borrowing and lending rates. In addition, November 20 to the stated May 7 settlement is **168 calendar days**, whereas the scenario explicitly retains 182 days for comparison. Consequently, the forward's modeled advantage may disappear when a firm, maturity-matched quote and real funding terms are obtained.
 
-Before proceeding, Treasury should **(1)** request a firm EUR/USD forward quote for **€5.1 million settling May 7, 2027**; **(2)** confirm bank spreads, fees, collateral and credit terms; and **(3)** obtain actual EUR borrowing and USD investment rates for an equivalent money-market hedge. If the assigned 1.1705 quote cannot be verified, the **money-market hedge is the first fallback to price and evaluate**, not an automatically approved trade. Any new offers should be re-entered into the model and compared on the same maturity and all-in cost basis. If the firm prioritizes participation in substantial EUR appreciation, a properly priced EUR put remains a possible alternative.
+Before proceeding, Treasury should (1) request a firm EUR/USD forward quote for €5.1 million settling May 7, 2027; (2) confirm bank spreads, fees, collateral and credit terms; and (3) obtain actual EUR borrowing and USD investment rates for an equivalent money-market hedge.
+
+If the bank cannot confirm the assigned forward rate of 1.1705, I recommend approving the money-market hedge as the default fallback. Under the current model, it locks in $5,636,605.74, which is $132,901.63 higher than the EUR put's protected net floor of $5,503,704.11. This provides greater cash-flow certainty and better supports the company's operating budget.
+
+The EUR put would outperform the money-market hedge if the settlement exchange rate exceeds approximately 1.12506 USD/EUR, calculated as ($5,636,605.74 + $101,195.89) / €5,100,000. This represents approximately 2.37% EUR appreciation from the reference spot of 1.0990. At the +5% sensitivity scenario, the put would generate $147,343.37 more than the money-market hedge.
+
+I would switch to the EUR put if management prioritizes participation in EUR appreciation, accepts the $98,940 upfront premium and lower protected floor, and has a reasonable basis for expecting the settlement rate to exceed the break-even rate. The put would also become an alternative if the required EUR borrowing facility is unavailable. Any updated transaction prices must be entered into the model to recalculate the break-even rate before execution.
 
 ## E. Executive Justification and Next Actions
 
@@ -51,7 +57,7 @@ The primary rationale for hedging is to stabilize USD receipts available for the
 
 The EUR put requires **$98,940** immediately, with a modeled settlement-date cost of **$101,195.89** after accounting for foregone USD interest. That cost buys a protected floor plus upside participation. It would be more compelling if management deliberately prioritized retaining EUR upside and accepted the cash premium as the cost of that flexibility. Leaving the full receivable unhedged avoids explicit hedging costs but leaves the company exposed to adverse exchange-rate movements.
 
-**Final decision:** Authorize Treasury to seek and verify the maturity-matched forward first. Execute only after validating its economics and terms; otherwise compare a transaction-priced money-market hedge and a EUR put using the same settlement date. Do not use the unverified 1.1705 quote as the basis for an unconditional commitment.
+**Final decision:** Approve the full-notional forward if the bank confirms the assigned rate of 1.1705 USD/EUR with acceptable settlement and transaction terms. If the assigned quote cannot be confirmed, approve the money-market hedge as the default fallback, subject to executable funding and investment rates. A revised forward quote may still be accepted if its net proceeds equal or exceed those of the transaction-priced money-market hedge on comparable terms. Switch to the EUR put only under the conditions identified in Section D. This recommendation prioritizes predictable USD receipts while establishing a clear decision for either outcome of the bank's quote verification.
 
 ---
 
