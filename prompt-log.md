@@ -192,3 +192,17 @@ Human Review: I reviewed the changes and verified the results in Excel before pr
 **AI Assistance:** ChatGPT helped update two outdated worksheet labels in the Excel workbook to reflect Stage 4. It also helped revise the market-data memo to explain the difference between the ECB reference rate and the Investing.com closing rate, including the $11,220 difference on the €5.1 million receivable. Additionally, ChatGPT helped revise Section 8 to remove leftover drafting instructions.
 
 **Results and Review:** The revised workbook retains the original market inputs, named ranges, and formulas. I reviewed the revised memo and committed both updated files to GitHub. The ECB reference rate remains the model input, while the memo explains its limitations as a trading-rate proxy.
+
+### 2026-12-11 — Stage 5: Professor Feedback and Final Revisions
+
+**AI Tool:** ChatGPT (OpenAI)
+
+**Prompt:** I provided ChatGPT with my professor's Stage 4 and Stage 5 feedback and asked, "lets walk through this step by step so i can submit final."
+
+**AI Assistance:** ChatGPT helped me review my professor's feedback and identify the three remaining revisions. It helped strengthen my CFO decision memo by recommending the money-market hedge as the default fallback if the assigned forward quote cannot be confirmed. It also helped calculate the break-even exchange rate of approximately 1.12506 USD/EUR, or 2.37% EUR appreciation, at which the EUR put would outperform the money-market hedge. Additionally, ChatGPT helped update the FX hedging capability README to reflect the completed project and identify the remaining drafting notes in the validation analysis.
+
+**Results and Verification:** I updated the decision requested and Sections D and E of my CFO decision memo to provide a clear fallback recommendation and explain the conditions for switching to the EUR put. I also updated the capability README to use the present tense, added links to the Stage 5 deliverables, and removed the remaining drafting notes from the validation analysis. The original workbook, market inputs, calculation formulas, hand verification records, and independent LLM transcript were preserved.
+
+**Human Review:** I reviewed the suggested revisions and made the changes manually on GitHub. When I was unsure which paragraphs to replace in Section D, I asked ChatGPT for clarification to avoid removing important information about the forward-parity discrepancy and maturity mismatch. I committed each revised document to my repository.
+
+**Reflection:** This final revision helped me understand that identifying the best hedging strategy is not enough when the recommendation depends on an unconfirmed market quote. A decision memo should also provide a clear fallback strategy and explain what conditions would justify switching to another strategy.
