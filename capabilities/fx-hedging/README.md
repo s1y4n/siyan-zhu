@@ -1,25 +1,32 @@
-# FX Hedging Capability
+# FX Hedging
 
-## Overview
+This folder contains the completed technical specification and Excel workbook for the FX Hedging project in International Finance & Securities.
 
-This capability evaluates foreign exchange transaction risk and compares four strategies: no hedge, a forward contract, a money-market hedge, and a put option. The goal is to help companies manage exchange-rate uncertainty and protect their future cash flows.
+## Project Overview
 
-## Application — Scenario 9: Laboratory Instruments
+The project uses Scenario 9 (lab-instruments), where a U.S. company expects to receive EUR 5,100,000 from an Austrian research institute. The model compares an unhedged position, forward contract, money-market hedge, and EUR put option to determine which strategy best protects the company's future USD cash flows. A EUR call option is also included as a payable reference.
 
-This capability is applied to a U.S. manufacturer of laboratory mass spectrometers expecting a €5,100,000 payment from an Austrian research institute in 182 days. Because the receivable is denominated in euros, depreciation against the U.S. dollar could reduce the company's realized USD proceeds.
+## Completed Model
 
-The model will compare the four strategies under different settlement exchange rates to evaluate cash-flow certainty, downside protection, and hedging costs.
+The Excel workbook uses the November 20, 2026 market-data inputs and includes:
 
-## Project Files
+- Forward, money-market, and option calculations
+- An 11-point exchange-rate sensitivity analysis
+- Covered interest rate parity (CIP) verification
+- Market-data sources and modeling assumptions
+- Formula and consistency checks
 
-- **`spec.md`** — Stage 2 technical specification documenting inputs, workbook architecture, assumptions, calculations, sensitivity analysis, validation checks, and outputs.
-- **`model.xlsx`** — Planned Excel hedging model to be developed and audited during Stage 3.
-- **`README.md`** — Overview of the capability and its application.
+The model has been independently validated using a fresh LLM conversation and manual calculator verification. All 15 selected sensitivity outcomes match the independent LLM results to the displayed dollar.
 
-## Project Progress
+## Project Deliverables
 
-- **Stage 1 — Executive Brief:** Completed. Identified the currency exposure and evaluated potential hedging strategies.
-- **Stage 2 — Model Specification:** Drafted the technical design and validation requirements for the workbook.
-- **Stage 3 — AI-Assisted Build & Audit:** Build and verify the Excel workbook.
-- **Stage 4 — Market Data & Population:** Update the workbook with market data.
-- **Stage 5 — Validation & Decision Memo:** Evaluate the results and prepare a recommendation for the CFO.
+- [Stage 2 – Technical Specification](spec.md)
+- [Stages 3–4 – Completed Excel Model](model.xlsx)
+- [Stage 4 – Market Data Memo](../../data/2026-11-20-scenario-9-market-data-memo.md)
+- [Stage 5 – Independent LLM Output](../../analysis/2026-12-01-scenario-9-independent-llm-output.txt)
+- [Stage 5 – Validation Analysis](../../analysis/2026-12-01-scenario-9-validation-analysis.md)
+- [Stage 5 – CFO Decision Memo](../../docs/decisions/2026-12-01-scenario-9-hedge-decision-memo.md)
+
+## Final Recommendation
+
+The forward contract is the preferred hedge if the bank confirms the assigned rate and settlement terms. If the assigned quote cannot be confirmed, the money-market hedge is the default fallback because it provides predictable USD cash flows. The EUR put remains an alternative when management prioritizes exchange-rate upside and accepts the associated premium and lower protected floor.
