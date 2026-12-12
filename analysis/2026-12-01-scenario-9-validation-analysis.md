@@ -3,7 +3,7 @@
 **Analysis date:** 2026-12-01 (HST; based on the date of the student's supplied independent test)  
 **Market-data as-of date:** 2026-11-20  
 **Prepared for:** FIN 321, Stage 5 — Validate & Decision Memo  
-**Status:** Independent comparison reconciled; all three required hand calculations personally verified with a calculator by the student on December 1, 2026. Ready for final review and repository commit.  
+**Status:** Independent comparison reconciled; all three required hand calculations personally verified with a calculator by the student on December 1, 2026. 
 **Primary files:** `capabilities/fx-hedging/spec.md` (v0.6), `data/2026-11-20-scenario-9-market-data-memo.md`, `capabilities/fx-hedging/model.xlsx`  
 **Raw fresh-LLM transcript:** [`2026-12-01-scenario-9-independent-llm-output.txt`](2026-12-01-scenario-9-independent-llm-output.txt)
 
@@ -118,12 +118,9 @@ Another gap is the timing convention. The model uses `T_DAYS=182` even though a 
 
 Finally, v2 should include one worked independent checksum for each interest factor and a rule to retain full precision until final display. It should preserve the call as a payable reference and explicitly restate that the put premium is carried forward to settlement. These refinements would make incorrect intermediate factors easier to catch while keeping the economic model unchanged.
 
-## 6. Validation conclusion and next submission steps
+## 6. Validation conclusion
 
 - **Reconciled:** All 15 compared sensitivity outcomes match the Stage 4 workbook to the precision of the fresh LLM's displayed grid; primary and supplemental named-range calculations reproduce workbook values.
 - **Flagged and diagnosed:** Two incorrect intermediate interest factors in the fresh LLM explanation. They did not change the downstream payoffs.
 - **Known limitations, preserved:** Quote–CIP mismatch, tenor/date mismatch, imperfect proxies and Stage 4 Lab put-premium difference.
 - **Student verification:** Forward, three-step money-market, and put-option hand calculations were each checked independently by calculator and confirmed by the student on December 1, 2026.
-- **Submission steps remaining:** Keep the raw independent output as an unedited linked file; review and commit this validation analysis and the separately prepared CFO decision memo (Sections A–E); update `prompt-log.md`; and complete repository README/metadata checks.
-
-**Do not rewrite the raw independent LLM transcript.** Corrective comments belong in this validation analysis, so the production test remains auditable.
